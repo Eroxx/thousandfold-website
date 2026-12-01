@@ -139,8 +139,8 @@ var Build = (function () {
         }
         full.onload = function () { if (mine === token) { if (started) state.image = full; else start(full); } };
         small.onload = function () { setTimeout(function () { start(small); }, 350); };
-        full.src = "img/pick/" + name + "-full.webp";
-        small.src = "img/pick/" + name + "-small.webp";
+        full.src = "img/pick/" + name + "-full.webp?v=2";
+        small.src = "img/pick/" + name + "-small.webp?v=2";
       }
     };
   }
@@ -217,7 +217,7 @@ document.querySelectorAll("[data-compare]").forEach(function (box) {
   if (!box || !row) return;
   var mosaic = box.querySelector("[data-compare-mosaic]"), count = box.querySelector("[data-compare-count]"), line = document.querySelector("[data-size-line]");
   var buttons = row.querySelectorAll("[data-size]");
-  function src(b) { return "img/sizes/balloon-" + b.getAttribute("data-size") + ".webp"; }
+  function src(b) { return "img/sizes/balloon-" + b.getAttribute("data-size") + ".webp?v=2"; }
   buttons.forEach(function (b) {
     b.addEventListener("click", function () {
       buttons.forEach(function (o) { o.classList.toggle("on", o === b); o.setAttribute("aria-pressed", o === b); });
